@@ -192,8 +192,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 // ─────────────────────────────────────────────────────────
-// MARK: - Entry Point
+// MARK: - Entry Point (with single-instance guard)
 // ─────────────────────────────────────────────────────────
+
+// Prevent multiple instances — if already running, activate that one and exit
+let runningApps = NSRunningApplication.runningApplications(withBundleIdentifier: "com.fntoggle.bar")
+if let existing = runningApps.first, existing != NSRunningApplication.current {
+    existing.activate()
+    exit(0)
+}
 
 let app = NSApplication.shared
 let delegate = AppDelegate()

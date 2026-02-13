@@ -2,6 +2,8 @@
 fntoggle
 fnprobe
 FnToggleBarApp
+genicon
+AppIcon.iconset/
 
 # App bundle (built artifact)
 FnToggleBar.app/

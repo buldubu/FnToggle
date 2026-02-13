@@ -6,9 +6,11 @@ FRAMEWORKS = -framework IOKit -framework Foundation
 FLAGS      = -suppress-warnings -O
 INSTALL_DIR = /usr/local/bin
 
-.PHONY: all cli app install clean
+.PHONY: all all-install cli app install install-app clean
 
 all: cli app
+
+all-install: all install install-app
 
 # ── CLI Tool ──────────────────────────────────────────────
 cli: fntoggle
@@ -19,10 +21,12 @@ fntoggle: fntoggle.swift
 # ── Menu Bar App ──────────────────────────────────────────
 app: FnToggleBar.app
 
-FnToggleBar.app: FnToggleBarApp.swift
+FnToggleBar.app: FnToggleBarApp.swift AppIcon.icns
 	@mkdir -p FnToggleBar.app/Contents/MacOS
+	@mkdir -p FnToggleBar.app/Contents/Resources
 	$(SWIFT) $(FRAMEWORKS) -framework Cocoa $(FLAGS) -o FnToggleBar.app/Contents/MacOS/FnToggleBar $<
 	@cp FnToggleBar.app.plist FnToggleBar.app/Contents/Info.plist
+	@cp AppIcon.icns FnToggleBar.app/Contents/Resources/AppIcon.icns
 	@echo "Built FnToggleBar.app"
 
 # ── Install CLI to PATH ──────────────────────────────────
@@ -31,6 +35,13 @@ install: fntoggle
 	@mkdir -p $(INSTALL_DIR)
 	cp fntoggle $(INSTALL_DIR)/fntoggle
 	@echo "Done. Run 'fntoggle' from anywhere."
+
+# ── Install Menu Bar App to /Applications ─────────────────
+install-app: FnToggleBar.app
+	@echo "Installing FnToggleBar.app to /Applications..."
+	@pkill -f FnToggleBar 2>/dev/null; sleep 0.5 || true
+	cp -r FnToggleBar.app /Applications/
+	@echo "Done. Search 'FnToggleBar' in Spotlight."
 
 # ── Clean ─────────────────────────────────────────────────
 clean:

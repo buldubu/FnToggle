@@ -46,17 +46,24 @@ Or search **"FnToggleBar"** in Spotlight. The app appears as a keyboard icon in 
 ### Install CLI Globally
 
 ```bash
-make install    # Copies fntoggle to /usr/local/bin
+sudo make install    # Copies fntoggle to /usr/local/bin (requires sudo)
 ```
 
 ### Install Menu Bar App
 
 ```bash
-make app                                            # Build the .app bundle
-cp -r FnToggleBar.app /Applications/                # Copy to Applications
+make install-app    # Copies FnToggleBar.app to /Applications
 ```
 
-Then open it from Spotlight or Finder.
+Then search **"FnToggleBar"** in Spotlight or open from Finder.
+
+### Install Everything
+
+```bash
+sudo make all-install    # Build + install CLI (sudo) + install app to /Applications
+```
+
+> **Note:** `sudo` is required because the CLI is installed to `/usr/local/bin`. The menu bar app install to `/Applications` does not need sudo.
 
 ## How It Works
 
@@ -71,7 +78,8 @@ Then open it from Spotlight or Finder.
 - macOS 14+ (tested on macOS 26 Tahoe)
 - Apple Silicon or Intel
 - Xcode Command Line Tools (`xcode-select --install`)
-- No special permissions needed (no accessibility, no sudo)
+- `sudo` required only for installing CLI to `/usr/local/bin` (`make install`)
+- No accessibility permissions needed
 
 ## Files
 
