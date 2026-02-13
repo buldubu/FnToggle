@@ -6,7 +6,7 @@ FRAMEWORKS = -framework IOKit -framework Foundation
 FLAGS      = -suppress-warnings -O
 INSTALL_DIR = /usr/local/bin
 
-.PHONY: all all-install cli app install install-app clean
+.PHONY: all all-install cli app install install-app clean clean-install
 
 all: cli app
 
@@ -47,3 +47,10 @@ install-app: FnToggleBar.app
 clean:
 	rm -f fntoggle fnprobe FnToggleBarApp
 	rm -rf FnToggleBar.app
+
+# ── Clean Installed Files ─────────────────────────────────
+clean-install:
+	@echo "Removing installed files..."
+	@sudo rm -f $(INSTALL_DIR)/fntoggle 2>/dev/null && echo "Removed $(INSTALL_DIR)/fntoggle" || echo "$(INSTALL_DIR)/fntoggle not found (or permission denied)"
+	@rm -rf /Applications/FnToggleBar.app 2>/dev/null && echo "Removed /Applications/FnToggleBar.app" || echo "/Applications/FnToggleBar.app not found"
+	@echo "Done."

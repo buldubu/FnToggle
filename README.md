@@ -94,6 +94,9 @@ sudo make all-install    # Build + install CLI (sudo) + install app to /Applicat
 ## Clean / Rebuild
 
 ```bash
-make clean      # Remove all build artifacts
-make all        # Rebuild everything
+make clean           # Remove all build artifacts (local)
+make all             # Rebuild everything
+make clean-install   # Remove installed files from /usr/local/bin and /Applications
 ```
+
+> **Note:** `make clean-install` uses `sudo` to remove the CLI tool from `/usr/local/bin`. It will prompt for your password.
