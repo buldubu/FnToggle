@@ -1,0 +1,22 @@
+# Compiled binaries
+fntoggle
+fnprobe
+FnToggleBarApp
+
+# App bundle (built artifact)
+FnToggleBar.app/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Xcode (if ever used)
+FnToggleBar/FnToggleBar.xcodeproj/
+build/
+DerivedData/
+*.xcuserdata
+*.xcworkspace
+
+# Swift
+.build/
+.swiftpm/
